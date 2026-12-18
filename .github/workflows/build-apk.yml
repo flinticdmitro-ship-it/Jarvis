@@ -15,6 +15,10 @@ jobs:
       - name: Unzip project
         run: unzip -o jarvis_android_app_v3.zip -d project
 
+      - name: Fix regex escapes
+        run: |
+          python3 -c 'p="project/app/src/main/java/com/jarvis/assistant/JarvisCommandEngine.kt"; s=open(p,encoding="utf-8").read().replace("\\s","\\\\s").replace("\\d","\\\\d"); open(p,"w",encoding="utf-8").write(s)'
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
